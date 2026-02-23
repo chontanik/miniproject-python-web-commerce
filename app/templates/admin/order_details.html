@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">รายละเอียดคำสั่งซื้อ #{{ order.id }}</h4>
+                <a href="{{ url_for('admin_bp.dashboard') }}" class="btn btn-secondary btn-sm">กลับ</a>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <p><strong>ลูกค้า:</strong> {{ order.customer.username }} ({{ order.customer.email }})</p>
+                        <p><strong>วันที่สั่งซื้อ:</strong> {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p><strong>สถานะ:</strong> <span class="badge bg-warning text-dark">{{ order.status }}</span>
+                        </p>
+                        <p><strong>ยอดรวม:</strong> <span class="h4 text-orange">฿{{ "{:,.2f}".format(order.total_price)
+                                }}</span></p>
+                    </div>
+                </div>
+
+                <hr>
+                <h5>รายการสินค้า</h5>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>สินค้า</th>
+                            <th>ราคาต่อหน่วย</th>
+                            <th>จำนวน</th>
+                            <th>รวม</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>฿{{ "{:,.2f}".format(item.price) }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>฿{{ "{:,.2f}".format(item.price * item.quantity) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <hr>
+                <h5>หลักฐานการชำระเงิน</h5>
+                {% if order.payment_slip %}
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='slips/' + order.payment_slip) }}" alt="Slip"
+                        class="img-fluid rounded border shadow-sm" style="max-width: 400px;">
+                    <br>
+                    <a href="{{ url_for('static', filename='slips/' + order.payment_slip) }}" target="_blank"
+                        class="btn btn-sm btn-outline-secondary mt-2">
+                        <i class="fas fa-expand"></i> ดูภาพเต็ม
+                    </a>
+                </div>
+                {% else %}
+                <p class="text-muted">ไม่มีการแนบสลิป (อาจเป็นการชำระเงินรูปแบบเก่า)</p>
+                {% endif %}
+
+                {% if order.payment_info %}
+                <div class="mt-3">
+                    <strong>หมายเหตุเพิ่มเติม:</strong>
+                    <p class="text-muted">{{ order.payment_info }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

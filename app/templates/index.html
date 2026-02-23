@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3" style="background: linear-gradient(45deg, #FFF0E6, #FFFFFF);">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-orange">ยินดีต้อนรับสู่ <span style="color: var(--primary-orange);">Vongola's
+                E-market</span></h1>
+        <p class="col-md-8 fs-4">แหล่งรวมสินค้าของใช้ในชีวิตประจำวัน ครบครัน ทันสมัย ในราคาที่โดนใจ</p>
+        <a class="btn btn-orange btn-lg" href="{{ url_for('main.products') }}" role="button">ช้อปเลย</a>
+    </div>
+</div>
+
+<h2 class="section-title">สินค้าแนะนำ</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for product in recommended_products %}
+    <div class="col">
+        <div class="card product-card">
+            {% if product.image_filename %}
+            <img src="{{ url_for('static', filename='images/' + product.image_filename) }}"
+                class="card-img-top product-img" alt="{{ product.name }}">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center product-img">
+                <i class="fas fa-box-open fa-3x"></i>
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    <a href="{{ url_for('main.product_detail', product_id=product.id) }}"
+                        class="text-decoration-none text-dark stretched-link">
+                        {{ product.name }}
+                    </a>
+                </h5>
+                <p class="card-text text-muted text-truncate">{{ product.description }}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center"
+                    style="position: relative; z-index: 2;">
+                    <span class="price-tag">฿{{ "{:,.2f}".format(product.price) }}</span>
+                    <a href="{{ url_for('main.add_to_cart', product_id=product.id) }}"
+                        class="btn btn-outline-orange btn-sm">
+                        <i class="fas fa-cart-plus"></i> ใส่ตะกร้า
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted">
+        <p>ยังไม่มีสินค้าแนะนำในขณะนี้</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

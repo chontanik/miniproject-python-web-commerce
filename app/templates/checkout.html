@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="section-title">ชำระเงิน</h2>
+
+<div class="row">
+    <div class="col-md-6 order-md-2 mb-4">
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">ยอดที่ต้องชำระ</span>
+            <span class="badge bg-secondary rounded-pill">฿{{ "{:,.2f}".format(total_price) }}</span>
+        </h4>
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> นี่เป็นระบบจำลองการชำระเงิน ไม่มีการตัดเงินจริง
+        </div>
+    </div>
+
+    <div class="col-md-6 order-md-1">
+        <h4 class="mb-3">วิธีการชำระเงิน</h4>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input id="promptpay" name="paymentMethod" type="radio" class="form-check-input" checked
+                            required>
+                        <label class="form-check-label fw-bold" for="promptpay">สแกนจ่าย PromptPay</label>
+                        <div class="mt-2 p-3 bg-light rounded text-center">
+                            <!-- Placeholder QR Code -->
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+                                alt="PromptPay QR" style="max-width: 150px;" class="mb-2">
+                            <p class="mb-0 fw-bold text-orange">Vongola's E-market</p>
+                            <p class="small text-muted">089-999-9999 (Sawada Tsunayoshi)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="slip" class="form-label">แนบหลักฐานการโอนเงิน (สลิป)</label>
+                <input class="form-control" type="file" id="slip" name="slip" accept="image/*" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="payment_info" class="form-label">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                <textarea class="form-control" id="payment_info" name="payment_info" rows="2"></textarea>
+            </div>
+
+            <hr class="my-4">
+
+            <button class="w-100 btn btn-orange btn-lg" type="submit">ยืนยันการชำระเงิน</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
